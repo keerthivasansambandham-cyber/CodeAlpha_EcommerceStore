@@ -1,0 +1,11 @@
+{
+  "name": "codealpha-ecommerce-store",
+  "version": "1.0.0",
+  "description": "CodeAlpha Full Stack Internship - Task 1: Simple E-Commerce Store",
+  "scripts": {
+    "start": "cd backend && node server.js",
+    "install-deps": "cd backend && npm install"
+  },
+  "author": "CodeAlpha Intern",
+  "license": "MIT"
+}

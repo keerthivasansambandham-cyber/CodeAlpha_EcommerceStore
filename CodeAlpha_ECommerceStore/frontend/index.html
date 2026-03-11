@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA — Premium Online Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="/index.html" class="logo">NOVA</a>
+    <div class="nav-links">
+      <a href="/index.html" class="nav-link active">Shop</a>
+      <a href="#" class="nav-link" id="ordersNavLink" style="display:none">Orders</a>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div id="authArea">
+        <button class="btn btn-ghost" id="loginBtn">Sign In</button>
+        <button class="btn btn-primary" id="registerBtn">Sign Up</button>
+      </div>
+      <div id="userArea" style="display:none">
+        <span class="user-name" id="userName"></span>
+        <button class="btn btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">New Collection 2024</span>
+    <h1 class="hero-title">Curated for <em>extraordinary</em> living.</h1>
+    <p class="hero-sub">Premium products designed for those who refuse the ordinary. Free shipping on orders over $100.</p>
+    <button class="btn btn-cta" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+      Explore Store
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" alt="Featured" />
+      <div class="hero-card-label">Best Seller</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Happy Customers</span></div>
+  <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Premium Products</span></div>
+  <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Average Rating</span></div>
+  <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Customer Support</span></div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section" id="productsSection">
+  <div class="section-header">
+    <h2 class="section-title">Our Collection</h2>
+    <p class="section-sub">Handpicked products for a life well-lived.</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="category-tabs" id="categoryTabs">
+      <button class="tab active" data-cat="All">All</button>
+    </div>
+    <div class="filter-controls">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search products…" />
+      </div>
+      <select class="sort-select" id="sortSelect">
+        <option value="">Sort by</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Best Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading products…</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">NOVA</div>
+      <p>Premium products, extraordinary experiences.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#">Electronics</a>
+        <a href="#">Fashion</a>
+        <a href="#">Home & Kitchen</a>
+        <a href="#">Outdoors</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>CodeAlpha</h4>
+        <a href="https://codealpha.tech" target="_blank">Website</a>
+        <a href="#">Internship</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 NOVA Store — Built for CodeAlpha Internship Task 1</p>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal modal-product">
+    <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal modal-cart">
+    <div class="modal-head">
+      <h3>Your Cart</h3>
+      <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal modal-auth">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div id="authContent"></div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal modal-checkout">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <div id="checkoutContent"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
